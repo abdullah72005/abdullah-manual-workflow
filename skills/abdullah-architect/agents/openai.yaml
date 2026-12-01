@@ -1,0 +1,4 @@
+interface:
+  display_name: "Abdullah Architect"
+  short_description: "Architecture, handoffs, independent code review"
+  default_prompt: "Use $abdullah-architect to plan this coding task, write an executable Implementer handoff, and review the resulting code against the approved criteria."

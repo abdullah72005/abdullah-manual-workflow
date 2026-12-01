@@ -1,0 +1,4 @@
+interface:
+  display_name: "Abdullah Implementer"
+  short_description: "Execute approved briefs with focused tests"
+  default_prompt: "Use $abdullah-implementer to execute the approved handoff document in this repository, commit locally, and return a copyable Architect review report."
