@@ -25,6 +25,11 @@ Verification:
 - `<exact test/lint/build command>` — <pass/fail, counts/duration if known>
 - Not run: <important suites or manual/integration gates omitted and why>
 
+Test changes:
+- TDD working tests: <count written; removed, or paths left behind and why>
+- Suite added / extended / removed: <counts; runtime impact if measured>
+- `<test path or group>` — <the bug it guards; how it was seen to fail; for removals, what still covers it>
+
 Changes to inspect:
 - `<path>` — <why it changed>
 

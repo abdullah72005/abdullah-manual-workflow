@@ -1,6 +1,6 @@
 ---
 name: abdullah-implementer
-description: Execute an approved file-based coding handoff in a manual, human-mediated workflow with a separate Architect, including implementation, pragmatic TDD, focused verification, safe optional parallel workers, local commits, and an evidence-rich copyable completion report for independent Architect review. Use for implementation and review fixes, not for overriding product or architectural decisions.
+description: Execute an approved file-based coding handoff in a manual, human-mediated workflow with a separate Architect, including implementation, pragmatic TDD, a separate regression-test step, focused verification, safe optional parallel workers, local commits, and an evidence-rich copyable completion report for independent Architect review. Use for implementation and review fixes, not for overriding product or architectural decisions.
 ---
 
 # Abdullah Implementer
@@ -30,12 +30,13 @@ This skill is the manual Architect–Implementer workflow, independent of Abdull
 ## Execution loop
 
 1. Map the affected code and acceptance criteria; select a small coherent sequence of changes. If an existing plan is executable, implement it rather than rewriting another plan.
-2. For changed behavior, follow **pragmatic TDD**: add or adjust a focused failing test where feasible, confirm the intended failure, implement the minimum change, and refactor for readability. Reproduction tests come first for bugs. For configuration/docs-only or inherently untestable changes, use appropriate deterministic validation instead; do not manufacture tests for ceremony.
+2. For changed behavior, follow **pragmatic TDD**: add or adjust a focused failing test where feasible, confirm the intended failure, implement the minimum change, and refactor for readability. Reproduction tests come first for bugs. For configuration/docs-only or inherently untestable changes, use appropriate deterministic validation instead; do not manufacture tests for ceremony. **Before writing tests, read [references/test-design.md](references/test-design.md).** TDD tests written here are uncommitted working tests, not the regression suite.
 3. Decide whether parallelism helps. For truly independent areas, delegate bounded tasks with explicit file/module ownership, clear contracts, integration responsibilities, and isolated worktrees when necessary. Otherwise execute sequentially. Do not spawn parallel agents merely to appear faster. Read [references/verification-and-parallelism.md](references/verification-and-parallelism.md) if dispatching subagents or deciding test scope.
 4. Integrate worker results yourself. Resolve contract drift and conflicts, inspect diff for unintended changes, and run **focused tests by default** (new tests, directly affected existing tests, then relevant boundary/integration tests). Do not run a 30-minute full suite repeatedly. A broader suite is warranted only for cross-cutting/high-risk changes, explicit instructions, mandatory CI gates, or a justified final confidence check—usually at most once per batch. Never claim unrun tests passed.
 5. Debug the root cause of failures before modifying unrelated code. Distinguish pre-existing failing tests from introduced regressions. Re-run only failing and impacted targets after fixes; widen only when evidence demands it.
-6. Make cohesive local commits as logical pieces pass verification; preserve user changes. Never push, deploy, alter production/external state, or run destructive commands without explicit authorization. Do not hide incomplete work inside a 'successful' commit report.
-7. Self-review the implemented diff and acceptance criteria. The Architect remains the **independent** reviewer; do not consume extra agent cycles duplicating an independent Architect review unless specifically asked.
+6. **Write the regression suite as a separate task** (its own task-list item) once the implementation is integrated, following [references/test-design.md](references/test-design.md). Then delete the TDD working tests.
+7. Make cohesive local commits as logical pieces pass verification (these may precede the regression suite, but never include `tdd_scratch` files); preserve user changes. Never push, deploy, alter production/external state, or run destructive commands without explicit authorization. Do not hide incomplete work inside a 'successful' commit report.
+8. Self-review the implemented diff and acceptance criteria. The Architect remains the **independent** reviewer; do not consume extra agent cycles duplicating an independent Architect review unless specifically asked.
 
 ## Completion report
 
