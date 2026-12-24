@@ -48,6 +48,10 @@ Copy-Item -Recurse abdullah-manual-workflow\skills\abdullah-architect "$HOME\.co
 Copy-Item -Recurse abdullah-manual-workflow\skills\abdullah-implementer "$HOME\.codex\skills\"
 ```
 
+For Claude Code, copy the same two folders into `~/.claude/skills` instead.
+
+The testing rule and the optional `abdullah-skills` picks come from the personal `abdullah-skills` skill in `~/.agents/skills/abdullah-skills`. Without it, the implementer uses the short testing fallback in [test-design.md](skills/abdullah-implementer/references/test-design.md).
+
 These commands assume the destination names are not already installed. Back up or remove older copies deliberately before replacing them. For other agents, copy the directories into their supported skills location. Reload your agent or start a new session if the skills do not appear.
 
 ### 2. Plan with the Architect

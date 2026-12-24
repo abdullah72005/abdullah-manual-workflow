@@ -14,6 +14,7 @@ This skill is the manual Architect–Implementer workflow, independent of Abdull
 ## Operating rules
 
 - Be model-agnostic. Inspect and follow this repository's instructions, conventions, approved brief, and project constraints. Use existing Superpowers, Sentry, or other skills **only if available and materially useful**; do not require any specific plugin or duplicate its review overhead.
+- When the user names `abdullah-skills`, use its picks that fit this role, but this workflow still decides who does what.
 - Read the linked handoff file **first**, along with the authoritative spec it names and affected code. The file is the task contract; a short launch message does not replace it. For a fix round, read the original approved brief plus the fix document.
 - On entry, inspect `git status`, branch, current HEAD, local changes, and potentially concurrent work. Preserve pre-existing changes. Report the actual base/starting SHA; do not assume clean state or silently reset/overwrite others' work.
 - Implement fully within agreed scope. Decide routine coding tactics independently; favor existing abstractions and the simplest maintainable design. Avoid speculative infrastructure, excessive layers, unrelated refactors, redundant docs, and gratuitous formatting.

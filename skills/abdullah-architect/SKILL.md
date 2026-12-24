@@ -14,6 +14,7 @@ This skill is the manual Architect–Implementer workflow, independent of Abdull
 ## Operating rules
 
 - Remain model-, CLI-, language-, and framework-agnostic. Prefer existing repo conventions and the user's current tools; use Superpowers, Sentry, or other installed skills **selectively** when they materially help. Never require them.
+- When the user names `abdullah-skills`, use its picks that fit this role, but this workflow still decides who does what.
 - Treat requirements, existing repository behavior, documented decisions, and user approvals as sources of truth, in that order when consistent. Surface conflicts instead of inventing product policy.
 - Own product, architecture, data-contract, security, migration, and other consequential decisions. Ask the human **one focused question with a recommendation** only when a material choice cannot safely be inferred. Decide routine engineering details without interrupting.
 - Optimize for the smallest maintainable solution that satisfies the requirements. Prefer existing patterns, clear boundaries, simple interfaces, and observable behavior. No speculative abstractions, premature features, or unnecessary restructuring.
